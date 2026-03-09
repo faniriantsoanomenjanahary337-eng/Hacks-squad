@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recrutement Lucifer X Squad</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#111;
+    color:white;
+    text-align:center;
+    margin:0;
+    padding:0;
+}
+
+.container{
+    background:#1c1c1c;
+    padding:30px;
+    width:350px;
+    margin:auto;
+    margin-top:60px;
+    border-radius:15px;
+    box-shadow: 0 0 20px #ff0000;
+}
+
+h2{
+    color:red;
+    margin-bottom:10px;
+}
+
+input, textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:red;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff4d4d;
+}
+
+.message{
+    margin-top:15px;
+    color:lightgreen;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Lucifer X Squad</h2>
+<p>Fenoy ny formulaire mba hiditra ao amin'ny Team.</p>
+
+<form id="recruitForm">
+<input type="text" id="name" placeholder="Anarana" required>
+<input type="number" id="age" placeholder="Taona" required>
+<input type="tel" id="phone" placeholder="Numéro téléphone" required>
+<textarea id="message" placeholder="Message na expérience"></textarea>
+<button type="submit">Alefa</button>
+</form>
+
+<div class="message" id="confirmMsg"></div>
+</div>
+
+<script>
+const form = document.getElementById('recruitForm');
+const confirmMsg = document.getElementById('confirmMsg');
+
+form.addEventListener('submit', function(e){
+    e.preventDefault(); // tsy reload page
+
+    const name = document.getElementById('name').value;
+    const age = document.getElementById('age').value;
+    const phone = document.getElementById('phone').value;
+    const message = document.getElementById('message').value;
+
+    const subject = "Recrutement Lucifer X Squad";
+    const body = `Anarana: ${name}\nTaona: ${age}\nTéléphone: ${phone}\nMessage: ${message}`;
+
+    // manokatra mail
+    window.location.href = `mailto:faniriantsoanomenjanahary337@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    // popup confirmation
+    confirmMsg.textContent = "Merci! Ny fanomezanao dia voaray.";
+    
+    // manadio form
+    form.reset();
+});
+</script>
+
+</body>
+</html>
